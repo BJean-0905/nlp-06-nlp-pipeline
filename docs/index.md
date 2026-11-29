@@ -59,6 +59,19 @@ and other derived text features.
 The Analyze stage produces a token frequency chart
 and a word cloud.
 
+## Technical Modification
+
+Phase 4.4 of the analyze pipeline was adjusted to include token
+percentages. Looking at the frequency of the top 20 in isolation
+can look inflated by itself and in visuals. Adding percentages
+in comparison to the entire document provides context to the
+percentage of cleaned tokens in totality. The assumption was that
+an academic paper would have fairly low redundancy in tokens
+and the final output confirmed that assumption with the highest
+frequency being 2.31%.
+
+![Percentage of Tokens](image.png)
+
 ## Verification
 
 A successful execution displays:

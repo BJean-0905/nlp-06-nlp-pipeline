@@ -302,12 +302,21 @@ def run_analyze(
     LOG.info("PHASE 4.4: Top token summary (inline)")
     LOG.info("========================")
 
-    counter = Counter(tokens)
-    top_tokens = counter.most_common(top_n)
+    counter: Counter[str] = Counter(tokens)
+    top_tokens: list[tuple[str, int]] = counter.most_common(top_n)
+
+    total_tokens: int = len(tokens)
+
+    if total_tokens == 0:
+        LOG.warning("No tokens available for frequency analysis.")
+        return
 
     LOG.info(f"  Top {top_n} tokens by frequency:")
+
     for rank, (word, count) in enumerate(top_tokens, start=1):
-        LOG.info(f"    {rank:>3}. {word:<30} {count}")
+        pct: float = (count / total_tokens) * 100
+
+        LOG.info(f"    {rank:>3}. {word:<30} {count:>5} ({pct:.2f}%)")
 
     LOG.info("Sink: visualizations saved to data/processed/")
     LOG.info("Analysis complete.")
