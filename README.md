@@ -150,6 +150,40 @@ frequency being 2.31%.
 
 ![Percentage of Tokens](image.png)
 
+## Custom Project Method
+
+Using an the academic paper here, https://arxiv.org/abs/2611.31465, the
+technical modification on the example project was utilized in the EVTAL
+pipeline to idenitfy percentages of cleaned tokens. The percentage
+frequency for the top token, images, was 3.33%, compared to the
+technical modification on the example project of 2.31%. A slight increase;
+however, the original summation that an acadmic paper would have minimal
+redundancies in vocabulary is still supported with lower percentages
+overall.
+
+```shell
+uv run python -m nlp.pipeline_web_html_goucher
+```
+
+## Custom Project Results and Recommendations
+
+![Custom Word Cloud](data/processed/goucher_wordcloud.png)
+
+![Custom Top Tokens](data/processed/goucher_top_tokens.png)
+
+The cleaned token returns in both visuals appear to have
+value analytically speaking and do not appear to have additional
+stop word adjustments needed. The percentage of cleaned tokens
+does not present very much analytical value given the academic
+nature of the text and minimal redundancy in vocabulary that is
+typical of these types of text. Almost a quarter of the text, 23.1%,
+was removed in the preprocessing phase, which is a considerable volume.
+This initial pipeline appears useful as an initial phase of analysis,
+next steps would likely include some additional domain insight to
+help fine tune aspects of the analysis that may be more directly
+insightful. Language specific to this field would be very beneficial.
+
+
 ## Run the Project
 
 Follow the [Professional Python Workflow Guide](https://denisecase.github.io/pro-analytics-02/)
